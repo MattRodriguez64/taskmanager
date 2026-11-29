@@ -21,12 +21,12 @@ export class TasksController {
 
     // Méthode HTTP
     @Get()
-    findAll() : Task[] {
+    findAll() : Promise<Task[]> {
         return this.tasksService.findAll();
     }
 
     @Post() 
-    create(@Body('title') title: unknown) : Task {
+    create(@Body('title') title: unknown) : Promise<Task> {
         return this.tasksService.create(this.readTitle(title));
     }
 
@@ -35,7 +35,7 @@ export class TasksController {
     // Param() récupère l'id du chemin/url et le convertit en nombre
     // Body() récupère le title dans le payload/body de la requête
     // unknown oblige de vérifier la valeur avant de s'en servir comme du texte
-    update(@Param('id', ParseIntPipe) id: number, @Body('title') title: unknown, @Body('completed') completed: unknown) : Task {
+    update(@Param('id', ParseIntPipe) id: number, @Body('title') title: unknown, @Body('completed') completed: unknown) : Promise<Task> {
         if(title === undefined && completed === undefined) {
             throw new BadRequestException('Indique un titre et un état');
         }
@@ -52,8 +52,8 @@ export class TasksController {
 
     @Delete(':id')
     @HttpCode(204)
-    remove(@Param('id', ParseIntPipe) id: number) : void {
-        this.tasksService.remove(id);
+    remove(@Param('id', ParseIntPipe) id: number) : Promise<void> {
+        return this.tasksService.remove(id);
     }
 
     private readTitle(title: unknown) : string {

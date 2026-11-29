@@ -10,9 +10,16 @@ export default defineConfig({
     vue(),
     vueDevTools(),
   ],
+  
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+
+  server: {
+    proxy: {
+      '/tasks': 'http://127.0.0.1:3000',
     },
   },
 })

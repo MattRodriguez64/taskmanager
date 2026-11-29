@@ -1,12 +1,13 @@
 import { Task } from './task';
+import { Repository } from 'typeorm';
 export declare class TasksService {
     private readonly tasks;
-    private nextId;
-    findAll(): Task[];
-    create(title: string): Task;
+    constructor(tasks: Repository<Task>);
+    findAll(): Promise<Task[]>;
+    create(title: string): Promise<Task>;
     update(id: number, changes: {
         title?: string;
         completed?: boolean;
-    }): Task;
-    remove(id: number): void;
+    }): Promise<Task>;
+    remove(id: number): Promise<void>;
 }

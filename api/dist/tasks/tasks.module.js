@@ -10,11 +10,14 @@ exports.TasksModule = void 0;
 const common_1 = require("@nestjs/common");
 const tasks_service_1 = require("./tasks.service");
 const tasks_controller_1 = require("./tasks.controller");
+const task_1 = require("./task");
+const typeorm_1 = require("@nestjs/typeorm");
 let TasksModule = class TasksModule {
 };
 exports.TasksModule = TasksModule;
 exports.TasksModule = TasksModule = __decorate([
     (0, common_1.Module)({
+        imports: [typeorm_1.TypeOrmModule.forFeature([task_1.Task])],
         providers: [tasks_service_1.TasksService],
         controllers: [tasks_controller_1.TasksController]
     })
