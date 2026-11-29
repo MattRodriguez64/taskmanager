@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import type { Task } from './task'
+import { RouterLink } from 'vue-router'
 
-interface Task {
-  id: number
-  title: string
-  completed: boolean
-}
 
 const tasksUrl = '/tasks'
 // ref : valeur réactive, vue mettra à jour l'affichage automatiquement
@@ -18,6 +15,7 @@ const isSaving = ref(false)
 const errorMessage = ref('')
 const editingId = ref<number | null>(null)
 const editedTitle = ref('')
+
 
 async function readApiError(response: Response, fallback: string) : Promise<string> {
   // fallback c'est le msg de secours
@@ -191,6 +189,9 @@ onMounted(loadTasks)
 <template>
   <main>
     <h1>TaskManager</h1>
+    <RouterLink to="/terminees" class="secondary completed-button">
+      Voir les tâches terminées
+    </RouterLink>
 
     <form novalidate @submit.prevent="addTask">
       <!-- @submit : Ecoute l'envoie,
@@ -385,4 +386,13 @@ small {
   flex-shrink: 0;
   color: #4b5563;
 }
+
+.completed-button {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+}
+
 </style>
